@@ -1,0 +1,23 @@
+{
+  "repository": "prometheus-ibm-multibasis-factorial",
+  "generated_utc": "2026-12-20T17:52:00Z",
+  "file_count": 16,
+  "files": {
+    ".gitattributes": "b03bf1c11c57b7875b5180518c6b6e984da02f3b4d0e08de65b715c62a44c0e2",
+    "assets/fig0_ibm_kingston_multibasis_overview.png": "901a6ab0398e12d3b9d7539678fd034c389702b57b5930003d802d6305cdae45",
+    "assets/fig1_petersen_stabilizers_and_3way_packing.png": "f7037a445c770dad2b054169698623340c00e680eff8650026d22a168f3011aa",
+    "data/ALL_3_IBM_KINGSTON_MULTIBASIS_JOBS_LEDGER.csv": "fdcb34e1ed4cca02c3348e90b090298f62de6f8083718bc7e5fb73b098497390",
+    "data/ALL_3_IBM_KINGSTON_MULTIBASIS_JOBS_LEDGER.json": "e5bf04d0d91178e4c30c84f56784f6739035b0af5ad2c2cdeae97a842e7c8442",
+    "data/LOGICAL_MULTIBASIS_CIRCUITS.json": "8554b781939437b518000826e41e26da157adfe4046244c70ca183d1e4362c25",
+    "data/PRE_EXECUTION_ISA_COMMITMENT.json": "7b83cda1f216080cee8fc62862cf1c6e60dc87f9362a505361b7af14ee6bbceb",
+    "data/streams/calibrated_multibasis_observables.json.gz": "ef2457e0416ec6c198df08f2af1d8fe77a3092f53fdb55e49944a7ae5b83dda9",
+    "data/streams/dcju5gm3bgfs73dpl3c0.json.gz": "3e85d40db879a20c5d4a3ad6b474ba559857d28b78834be46611bef37a6da501",
+    "data/streams/dcju6bpkg2os73elj9d0.json.gz": "121d2993717c6722d370dce9d9d0c76deb6d0fd579a1a7bdc63710273fece7aa",
+    "data/streams/dcju6ohkg2os73elj9v0.json.gz": "e8c82ae240f8ea57eb2af8dddba08b6c80cf3479903a81679d3087292a63c67a",
+    "DETAILED_TECHNICAL_REPORT.md": "04e5b29fff997259d5504ca74569ff6bc8d1c675508ee0d043badfa2e4987362",
+    "LICENSE": "88ab7ea4c75903c8248bc2768e3f8ae449a6b48987a5d871cd41895f83a480ae",
+    "PUBLIC_DISCLOSURE.md": "5856ce4812487d25b1f324ac58d8cc7d291bdb49de54e55812dfdb806b984e12",
+    "README.md": "79018e896fa7d44264eb6aa96c822804e677e96b8ecbd4a68bdafa4188007002",
+    "scripts/verify_ibm_multibasis_factorial.py": "a693e2998ae331da0050ab0add92b10fcc521045e7f49b652d2004c6281ed658"
+  }
+}

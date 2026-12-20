@@ -1,0 +1,4 @@
+execution_order,hardware_job_id,record_role,job_role,backend,submitted_utc,completed_utc,wall_seconds,quantum_seconds,settled_resource_units,physical_pubs,shots_per_pub,physical_shots,stream_archive_sha256
+1,dcju5gm3bgfs73dpl3c0,benchmark,pre_execution_characterization_screen,ibm_kingston,2026-12-20T14:14:26.352177Z,2026-12-20T14:15:20.071855Z,53.72,4.0,0.053101,8,512,4096,3e85d40db879a20c5d4a3ad6b474ba559857d28b78834be46611bef37a6da501
+2,dcju6bpkg2os73elj9d0,benchmark,block_a_unconstrained_and_block_c_3way_multiplexed,ibm_kingston,2026-12-20T14:16:15.244866Z,2026-12-20T14:16:59.101483Z,43.86,31.0,0.516245,52,2048,106496,121d2993717c6722d370dce9d9d0c76deb6d0fd579a1a7bdc63710273fece7aa
+3,dcju6ohkg2os73elj9v0,benchmark,block_b_pinned_matched_island_control,ibm_kingston,2026-12-20T14:17:06.346489Z,2026-12-20T14:17:49.462318Z,43.12,29.0,0.477848,48,2048,98304,e8c82ae240f8ea57eb2af8dddba08b6c80cf3479903a81679d3087292a63c67a

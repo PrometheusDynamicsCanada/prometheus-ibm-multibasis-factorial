@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "petersen_edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      8,
+      5
+    ]
+  ],
+  "petersen_3coloring_independent_sets": {
+    "1": [
+      0,
+      2,
+      8,
+      9
+    ],
+    "2": [
+      1,
+      4,
+      7
+    ],
+    "3": [
+      3,
+      5,
+      6
+    ]
+  },
+  "workloads": {
+    "h4_fermionic_ansatz_8q": {
+      "workload_key": "h4_fermionic_ansatz_8q",
+      "filename": "h4_fermionic_ansatz_8q.qasm",
+      "qubits": 8,
+      "qasm_sha256": "708f9db9adbb785852dcac540ac21fb49c891a7a27b97024c8f2c4f2a2116b77",
+      "bases": [
+        {
+          "basis_tag": "B0_Z8",
+          "pauli_string_q0_to_qn": "ZZZZZZZZ"
+        },
+        {
+          "basis_tag": "B1_X8",
+          "pauli_string_q0_to_qn": "XXXXXXXX"
+        },
+        {
+          "basis_tag": "B2_Y8",
+          "pauli_string_q0_to_qn": "YYYYYYYY"
+        },
+        {
+          "basis_tag": "B3_XXYY",
+          "pauli_string_q0_to_qn": "XXYYXXYY"
+        }
+      ],
+      "openqasm2": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[8];\ncreg c[8];\n// Hartree-Fock reference state (4 electrons in 8 spin-orbitals)\nx q[0];\nx q[1];\nx q[2];\nx q[3];\n// Non-local JW single excitation (0 -> 4): Y0 Z1 Z2 Z3 X4\nrx(pi/2) q[0];\nh q[4];\ncx q[0],q[1];\ncx q[1],q[2];\ncx q[2],q[3];\ncx q[3],q[4];\nrz(0.42) q[4];\ncx q[3],q[4];\ncx q[2],q[3];\ncx q[1],q[2];\ncx q[0],q[1];\nrx(-pi/2) q[0];\nh q[4];\n// Non-local JW single excitation (3 -> 7): Y3 Z4 Z5 Z6 X7\nrx(pi/2) q[3];\nh q[7];\ncx q[3],q[4];\ncx q[4],q[5];\ncx q[5],q[6];\ncx q[6],q[7];\nrz(-0.37) q[7];\ncx q[6],q[7];\ncx q[5],q[6];\ncx q[4],q[5];\ncx q[3],q[4];\nrx(-pi/2) q[3];\nh q[7];\n// Non-local double excitation (0,1 -> 4,5) Term 1: X0 X1 Y4 X5\nh q[0];\nh q[1];\nrx(pi/2) q[4];\nh q[5];\ncx q[0],q[1];\ncx q[1],q[4];\ncx q[4],q[5];\nrz(0.55) q[5];\ncx q[4],q[5];\ncx q[1],q[4];\ncx q[0],q[1];\nh q[0];\nh q[1];\nrx(-pi/2) q[4];\nh q[5];\n// Non-local double excitation (0,1 -> 4,5) Term 2: Y0 X1 X4 X5\nrx(pi/2) q[0];\nh q[1];\nh q[4];\nh q[5];\ncx q[0],q[1];\ncx q[1],q[4];\ncx q[4],q[5];\nrz(-0.55) q[5];\ncx q[4],q[5];\ncx q[1],q[4];\ncx q[0],q[1];\nrx(-pi/2) q[0];\nh q[1];\nh q[4];\nh q[5];\n// Non-local double excitation (2,3 -> 6,7) Term 1: X2 X3 Y6 X7\nh q[2];\nh q[3];\nrx(pi/2) q[6];\nh q[7];\ncx q[2],q[3];\ncx q[3],q[6];\ncx q[6],q[7];\nrz(0.48) q[7];\ncx q[6],q[7];\ncx q[3],q[6];\ncx q[2],q[3];\nh q[2];\nh q[3];\nrx(-pi/2) q[6];\nh q[7];\n// Non-local double excitation (2,3 -> 6,7) Term 2: Y2 X3 X6 X7\nrx(pi/2) q[2];\nh q[3];\nh q[6];\nh q[7];\ncx q[2],q[3];\ncx q[3],q[6];\ncx q[6],q[7];\nrz(-0.48) q[7];\ncx q[6],q[7];\ncx q[3],q[6];\ncx q[2],q[3];\nrx(-pi/2) q[2];\nh q[3];\nh q[6];\nh q[7];\n// Cross-orbital double excitation (0,2 -> 5,7): X0 Y2 X5 X7\nh q[0];\nrx(pi/2) q[2];\nh q[5];\nh q[7];\ncx q[0],q[2];\ncx q[2],q[5];\ncx q[5],q[7];\nrz(0.39) q[7];\ncx q[5],q[7];\ncx q[2],q[5];\ncx q[0],q[2];\nh q[0];\nrx(-pi/2) q[2];\nh q[5];\nh q[7];\n// Cross-orbital double excitation (1,3 -> 4,6): Y1 X3 X4 X6\nrx(pi/2) q[1];\nh q[3];\nh q[4];\nh q[6];\ncx q[1],q[3];\ncx q[3],q[4];\ncx q[4],q[6];\nrz(-0.44) q[6];\ncx q[4],q[6];\ncx q[3],q[4];\ncx q[1],q[3];\nrx(-pi/2) q[1];\nh q[3];\nh q[4];\nh q[6];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\nmeasure q[2] -> c[2];\nmeasure q[3] -> c[3];\nmeasure q[4] -> c[4];\nmeasure q[5] -> c[5];\nmeasure q[6] -> c[6];\nmeasure q[7] -> c[7];\n"
+    },
+    "petersen_entangler_10q": {
+      "workload_key": "petersen_entangler_10q",
+      "filename": "petersen_entangler_10q.qasm",
+      "qubits": 10,
+      "qasm_sha256": "342be275de0712f7ae1b0cd923146831077c2a1bfa04c896429bf186dfd64f9c",
+      "bases": [
+        {
+          "basis_tag": "B0_Z10",
+          "pauli_string_q0_to_qn": "ZZZZZZZZZZ"
+        },
+        {
+          "basis_tag": "B1_PET_C1",
+          "pauli_string_q0_to_qn": "XZXZZZZZXX"
+        },
+        {
+          "basis_tag": "B2_PET_C2",
+          "pauli_string_q0_to_qn": "ZXZXXZZXZZ"
+        },
+        {
+          "basis_tag": "B3_PET_C3",
+          "pauli_string_q0_to_qn": "ZZXZZXXZZZ"
+        }
+      ],
+      "openqasm2": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[10];\ncreg c[10];\n// Initial non-Clifford preparation\nry(0.83) q[0]; rz(0.41) q[0];\nry(1.12) q[1]; rz(-0.52) q[1];\nry(0.67) q[2]; rz(0.94) q[2];\nry(1.29) q[3]; rz(-0.33) q[3];\nry(0.91) q[4]; rz(0.61) q[4];\nry(1.05) q[5]; rz(-0.74) q[5];\nry(0.76) q[6]; rz(0.28) q[6];\nry(1.18) q[7]; rz(-0.85) q[7];\nry(0.64) q[8]; rz(0.47) q[8];\nry(0.99) q[9]; rz(-0.39) q[9];\n// Petersen Layer 1 (outer 5-cycle, spokes, inner 5-star)\ncz q[0],q[1]; cz q[1],q[2]; cz q[2],q[3]; cz q[3],q[4]; cz q[4],q[0];\ncz q[0],q[5]; cz q[1],q[6]; cz q[2],q[7]; cz q[3],q[8]; cz q[4],q[9];\ncz q[5],q[7]; cz q[7],q[9]; cz q[9],q[6]; cz q[6],q[8]; cz q[8],q[5];\n// Mid-layer 1 rotations\nrx(0.54) q[0]; ry(0.31) q[0];\nrx(-0.48) q[1]; ry(0.62) q[1];\nrx(0.71) q[2]; ry(-0.29) q[2];\nrx(-0.63) q[3]; ry(0.45) q[3];\nrx(0.39) q[4]; ry(-0.58) q[4];\nrx(-0.52) q[5]; ry(0.49) q[5];\nrx(0.66) q[6]; ry(-0.37) q[6];\nrx(-0.41) q[7]; ry(0.73) q[7];\nrx(0.58) q[8]; ry(-0.44) q[8];\nrx(-0.69) q[9]; ry(0.36) q[9];\n// Petersen Layer 2\ncz q[0],q[1]; cz q[1],q[2]; cz q[2],q[3]; cz q[3],q[4]; cz q[4],q[0];\ncz q[0],q[5]; cz q[1],q[6]; cz q[2],q[7]; cz q[3],q[8]; cz q[4],q[9];\ncz q[5],q[7]; cz q[7],q[9]; cz q[9],q[6]; cz q[6],q[8]; cz q[8],q[5];\n// Mid-layer 2 rotations\nry(0.47) q[0]; rx(-0.35) q[0];\nry(-0.59) q[1]; rx(0.42) q[1];\nry(0.33) q[2]; rx(-0.61) q[2];\nry(-0.46) q[3]; rx(0.53) q[3];\nry(0.68) q[4]; rx(-0.27) q[4];\nry(-0.38) q[5]; rx(0.64) q[5];\nry(0.51) q[6]; rx(-0.49) q[6];\nry(-0.62) q[7]; rx(0.31) q[7];\nry(0.44) q[8]; rx(-0.56) q[8];\nry(-0.35) q[9]; rx(0.48) q[9];\n// Petersen Layer 3\ncz q[0],q[1]; cz q[1],q[2]; cz q[2],q[3]; cz q[3],q[4]; cz q[4],q[0];\ncz q[0],q[5]; cz q[1],q[6]; cz q[2],q[7]; cz q[3],q[8]; cz q[4],q[9];\ncz q[5],q[7]; cz q[7],q[9]; cz q[9],q[6]; cz q[6],q[8]; cz q[8],q[5];\n// Final interference mixing before Z-basis measurement\nry(0.72) q[0];\nry(-0.64) q[1];\nry(0.58) q[2];\nry(-0.81) q[3];\nry(0.49) q[4];\nry(-0.77) q[5];\nry(0.63) q[6];\nry(-0.55) q[7];\nry(0.84) q[8];\nry(-0.68) q[9];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\nmeasure q[2] -> c[2];\nmeasure q[3] -> c[3];\nmeasure q[4] -> c[4];\nmeasure q[5] -> c[5];\nmeasure q[6] -> c[6];\nmeasure q[7] -> c[7];\nmeasure q[8] -> c[8];\nmeasure q[9] -> c[9];\n"
+    },
+    "dense_ising_rzz_10q": {
+      "workload_key": "dense_ising_rzz_10q",
+      "filename": "dense_ising_rzz_10q.qasm",
+      "qubits": 10,
+      "qasm_sha256": "43e62b3f092bde33c34395f2f4c09b8d86f9e64f442ca513aca131216f5c77f3",
+      "bases": [
+        {
+          "basis_tag": "B0_Z10",
+          "pauli_string_q0_to_qn": "ZZZZZZZZZZ"
+        },
+        {
+          "basis_tag": "B1_X10",
+          "pauli_string_q0_to_qn": "XXXXXXXXXX"
+        },
+        {
+          "basis_tag": "B2_Y10",
+          "pauli_string_q0_to_qn": "YYYYYYYYYY"
+        },
+        {
+          "basis_tag": "B3_X5Z5",
+          "pauli_string_q0_to_qn": "XXXXXZZZZZ"
+        }
+      ],
+      "openqasm2": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[10];\ncreg c[10];\n// Superposition + longitudinal fields\nh q[0]; rz(0.21) q[0];\nh q[1]; rz(-0.18) q[1];\nh q[2]; rz(0.27) q[2];\nh q[3]; rz(-0.24) q[3];\nh q[4]; rz(0.15) q[4];\nh q[5]; rz(-0.29) q[5];\nh q[6]; rz(0.22) q[6];\nh q[7]; rz(-0.16) q[7];\nh q[8]; rz(0.25) q[8];\nh q[9]; rz(-0.19) q[9];\n// All-to-all K_10 R_ZZ interactions (45 pairs, CX-RZ-CX decomposition)\ncx q[0],q[1]; rz(0.31) q[1]; cx q[0],q[1];\ncx q[0],q[2]; rz(-0.27) q[2]; cx q[0],q[2];\ncx q[0],q[3]; rz(0.44) q[3]; cx q[0],q[3];\ncx q[0],q[4]; rz(-0.38) q[4]; cx q[0],q[4];\ncx q[0],q[5]; rz(0.29) q[5]; cx q[0],q[5];\ncx q[0],q[6]; rz(-0.41) q[6]; cx q[0],q[6];\ncx q[0],q[7]; rz(0.35) q[7]; cx q[0],q[7];\ncx q[0],q[8]; rz(-0.23) q[8]; cx q[0],q[8];\ncx q[0],q[9]; rz(0.48) q[9]; cx q[0],q[9];\ncx q[1],q[2]; rz(0.36) q[2]; cx q[1],q[2];\ncx q[1],q[3]; rz(-0.32) q[3]; cx q[1],q[3];\ncx q[1],q[4]; rz(0.25) q[4]; cx q[1],q[4];\ncx q[1],q[5]; rz(-0.45) q[5]; cx q[1],q[5];\ncx q[1],q[6]; rz(0.39) q[6]; cx q[1],q[6];\ncx q[1],q[7]; rz(-0.28) q[7]; cx q[1],q[7];\ncx q[1],q[8]; rz(0.42) q[8]; cx q[1],q[8];\ncx q[1],q[9]; rz(-0.34) q[9]; cx q[1],q[9];\ncx q[2],q[3]; rz(0.26) q[3]; cx q[2],q[3];\ncx q[2],q[4]; rz(-0.47) q[4]; cx q[2],q[4];\ncx q[2],q[5]; rz(0.33) q[5]; cx q[2],q[5];\ncx q[2],q[6]; rz(-0.29) q[6]; cx q[2],q[6];\ncx q[2],q[7]; rz(0.41) q[7]; cx q[2],q[7];\ncx q[2],q[8]; rz(-0.37) q[8]; cx q[2],q[8];\ncx q[2],q[9]; rz(0.24) q[9]; cx q[2],q[9];\ncx q[3],q[4]; rz(0.43) q[4]; cx q[3],q[4];\ncx q[3],q[5]; rz(-0.31) q[5]; cx q[3],q[5];\ncx q[3],q[6]; rz(0.28) q[6]; cx q[3],q[6];\ncx q[3],q[7]; rz(-0.46) q[7]; cx q[3],q[7];\ncx q[3],q[8]; rz(0.34) q[8]; cx q[3],q[8];\ncx q[3],q[9]; rz(-0.22) q[9]; cx q[3],q[9];\ncx q[4],q[5]; rz(0.37) q[5]; cx q[4],q[5];\ncx q[4],q[6]; rz(-0.35) q[6]; cx q[4],q[6];\ncx q[4],q[7]; rz(0.29) q[7]; cx q[4],q[7];\ncx q[4],q[8]; rz(-0.44) q[8]; cx q[4],q[8];\ncx q[4],q[9]; rz(0.32) q[9]; cx q[4],q[9];\ncx q[5],q[6]; rz(0.40) q[6]; cx q[5],q[6];\ncx q[5],q[7]; rz(-0.26) q[7]; cx q[5],q[7];\ncx q[5],q[8]; rz(0.38) q[8]; cx q[5],q[8];\ncx q[5],q[9]; rz(-0.33) q[9]; cx q[5],q[9];\ncx q[6],q[7]; rz(0.45) q[7]; cx q[6],q[7];\ncx q[6],q[8]; rz(-0.30) q[8]; cx q[6],q[8];\ncx q[6],q[9]; rz(0.27) q[9]; cx q[6],q[9];\ncx q[7],q[8]; rz(0.31) q[8]; cx q[7],q[8];\ncx q[7],q[9]; rz(-0.42) q[9]; cx q[7],q[9];\ncx q[8],q[9]; rz(0.36) q[9]; cx q[8],q[9];\n// Transverse-field mixer layer before Z-basis measurement\nrx(0.785398) q[0]; ry(0.35) q[0];\nrx(0.785398) q[1]; ry(0.35) q[1];\nrx(0.785398) q[2]; ry(0.35) q[2];\nrx(0.785398) q[3]; ry(0.35) q[3];\nrx(0.785398) q[4]; ry(0.35) q[4];\nrx(0.785398) q[5]; ry(0.35) q[5];\nrx(0.785398) q[6]; ry(0.35) q[6];\nrx(0.785398) q[7]; ry(0.35) q[7];\nrx(0.785398) q[8]; ry(0.35) q[8];\nrx(0.785398) q[9]; ry(0.35) q[9];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\nmeasure q[2] -> c[2];\nmeasure q[3] -> c[3];\nmeasure q[4] -> c[4];\nmeasure q[5] -> c[5];\nmeasure q[6] -> c[6];\nmeasure q[7] -> c[7];\nmeasure q[8] -> c[8];\nmeasure q[9] -> c[9];\n"
+    }
+  }
+}
